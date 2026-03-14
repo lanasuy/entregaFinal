@@ -1,0 +1,55 @@
+<h1>Mi carrito</h1>
+
+<button onclick="emptyCart()">🗑 Vaciar carrito</button>
+
+<ul>
+
+{{#each cart.products}}
+
+<li>
+
+<img src="{{this.product.thumbnails.[0]}}" width="120">
+
+<h3>{{this.product.title}}</h3>
+
+<p>Precio: ${{this.product.price}}</p>
+
+<p>Cantidad: {{this.quantity}}</p>
+
+<button onclick="removeProduct('{{this.product._id}}')">
+Eliminar producto
+</button>
+
+</li>
+
+{{/each}}
+
+</ul>
+
+<a href="/products">← Volver a productos</a>
+
+<script>
+
+const cartId = "{{cart._id}}"
+
+async function removeProduct(pid){
+
+  await fetch(`/api/carts/${cartId}/products/${pid}`, {
+    method: "DELETE"
+  })
+
+  location.reload()
+
+}
+
+async function emptyCart(){
+
+  await fetch(`/api/carts/${cartId}`, {
+    method: "DELETE"
+  })
+
+  location.reload()
+
+}
+
+</script>

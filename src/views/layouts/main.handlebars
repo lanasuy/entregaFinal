@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Tienda de Insumos Informaticos</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<a href="/products">Productos</a>
+<button onclick="goToCart()">🛒 Ver carrito</button>
+
+</header>
+
+<script>
+function goToCart(){
+
+const cartId = localStorage.getItem("cartId")
+
+if(!cartId){
+alert("Todavía no creaste un carrito")
+return
+}
+
+window.location.href = "/carts/" + cartId
+
+}
+</script>
+
+<div class="container">
+
+{{{body}}}
+
+</div>
+
+<footer>
+
+Curso Coder | Programación Backend Avanzado I | Natalia A. Falcon
+
+</footer>
+
+</body>
+
+</html>

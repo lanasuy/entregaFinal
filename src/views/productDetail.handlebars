@@ -1,0 +1,52 @@
+<h1>{{product.title}}</h1>
+
+<img src="{{product.thumbnails.[0]}}" width="250">
+
+<p><b>Descripción:</b> {{product.description}}</p>
+
+<p><b>Precio:</b> ${{product.price}}</p>
+
+<p><b>Categoría:</b> {{product.category}}</p>
+
+<p><b>Stock:</b> {{product.stock}}</p>
+
+<br>
+
+<button onclick="addToCart('{{product._id}}')">
+Agregar al carrito
+</button>
+
+<br><br>
+
+<a href="/products">
+<button>Volver al catálogo</button>
+</a>
+
+
+<script>
+
+const cartId = localStorage.getItem("cartId")
+
+async function addToCart(productId){
+
+let cid = cartId
+
+if(!cid){
+
+const res = await fetch("/api/carts", {method:"POST"})
+const cart = await res.json()
+
+cid = cart._id
+localStorage.setItem("cartId", cid)
+
+}
+
+await fetch(`/api/carts/${cid}/products/${productId}`, {
+method:"POST"
+})
+
+alert("Producto agregado al carrito")
+
+}
+
+</script>
