@@ -5,7 +5,7 @@ export const connectMongo = async () => {
   try {
 
     await mongoose.connect(
-      "mongodb+srv://lanasuy:ZWTMSTjU4rjsFEhP@cluster0.g1c02er.mongodb.net/?appName=Cluster0"
+      "mongodb+srv://<<user>>:<<password>>@cluster0.g1c02er.mongodb.net/?appName=Cluster0"
     );
 
     console.log("MongoDB Atlas conectado");
